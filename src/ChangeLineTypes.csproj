@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net451</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- Добавляем константы для условной компиляции -->
+    <DefineConstants>BRX_APP</DefineConstants> 
+    <ILRepackOutputPath>$(OutputPath)Merged</ILRepackOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="ILRepack.Lib.MSBuild.Task" Version="2.0.18" />
+  </ItemGroup>
+
+  <ItemGroup>
+
+    <!-- Базовые системные сборки -->
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Linq" />
+    <Reference Include="System.Text.RegularExpressions" />
+
+    <!-- Сборки BricsCAD -->
+    <Reference Include="BrxMgd">
+      <HintPath>c:\Program Files\Bricsys\BricsCAD V21 ru_RU\BrxMgd.dll</HintPath>
+      <Private>False</Private> <!-- Важно: Copy Local = False -->
+    </Reference>
+    <Reference Include="TD_Mgd">
+      <HintPath>c:\Program Files\Bricsys\BricsCAD V21 ru_RU\TD_Mgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+
+  </ItemGroup>
+
+  <Target Name="ILRepack" AfterTargets="Build">
+    <ItemGroup>
+      <InputAssemblies Include="$(OutputPath)*.dll" Exclude="$(OutputPath)$(AssemblyName).dll" />
+    </ItemGroup>
+    <ILRepack OutputType="$(OutputType)" MainAssembly="$(OutputPath)$(AssemblyName).dll" OutputAssembly="$(ILRepackOutputPath)\$(AssemblyName).dll" InputAssemblies="@(InputAssemblies)" />
+  </Target>
+</Project>

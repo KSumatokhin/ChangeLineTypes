@@ -1,0 +1,43 @@
+{
+  "lineTypeMappings": [
+    {
+      "targetType": "GOST2.303 4",
+      "sourceTypes": [
+        "штриховая",
+        "HIDDEN",
+        "HIDDEN2",
+        "DASHED",
+        "DASHED2",
+        "СКРЫТАЯ5",
+        "Скрытая1",
+        "короткая штриховая",
+        "Невидимая",
+        "ACAD_ISO02W100",
+        "штриховая2",
+        "ACAD_ISO03W100"
+      ]
+    },
+    {
+      "targetType": "HIDDENX2",
+      "sourceTypes": [
+        "DASH",
+        "( Hidden )"
+      ]
+    },
+    {
+      "targetType": "GOST2.303 6",
+      "sourceTypes": [
+        "GOST2.303 5",
+        "ГОСТ 2.303 5",
+        "ОСЕВАЯ5",
+        "осевая",
+        "CENTER2",
+        "Штрихпунктирная",
+        "02 Штрихпунктирная _20 мм_",
+        "осевая2",
+        "ACAD_ISO10W100",
+        "Double Dashed"
+      ]
+    }
+  ]
+}
